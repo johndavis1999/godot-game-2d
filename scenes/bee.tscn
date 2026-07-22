@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cs27s7sys8vs5"]
+
+[ext_resource type="Script" uid="uid://d6s0b74o7myp" path="res://scripts/bee.gd" id="1_1q2x0"]
+[ext_resource type="Texture2D" uid="uid://dq6vdk7l08suq" path="res://assets/Sprites [Enemies]/Bee/Bee.png" id="2_vie5o"]
+[ext_resource type="AudioStream" uid="uid://q0ttl6y3m4rh" path="res://assets/MusicaYSonidos/Sonidos/BeeFlying.mp3" id="3_ogg2i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogg2i"]
+atlas = ExtResource("2_vie5o")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qf6nb"]
+atlas = ExtResource("2_vie5o")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oynbf"]
+atlas = ExtResource("2_vie5o")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkr4b"]
+atlas = ExtResource("2_vie5o")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1q2x0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogg2i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qf6nb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oynbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkr4b")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nakos"]
+size = Vector2(9.75, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jh32y"]
+size = Vector2(9, 5)
+
+[node name="Bee" type="Node2D" unique_id=1420272508]
+script = ExtResource("1_1q2x0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2001168441]
+position = Vector2(-1, -0.9999995)
+scale = Vector2(0.9427083, 0.9427083)
+sprite_frames = SubResource("SpriteFrames_1q2x0")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.22288632
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2015146485]
+
+[node name="TopBee" type="CollisionShape2D" parent="Area2D" unique_id=1752920585]
+position = Vector2(-1, -5)
+shape = SubResource("RectangleShape2D_nakos")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=665841410]
+
+[node name="BottomBee" type="CollisionShape2D" parent="Area2D2" unique_id=550629886]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_jh32y")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1620837322]
+stream = ExtResource("3_ogg2i")
+volume_db = -2.722
+autoplay = true
+max_distance = 150.0
+parameters/looping = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

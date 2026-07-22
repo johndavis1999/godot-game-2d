@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://co6y6em3vite2"]
+
+[ext_resource type="Script" uid="uid://baioarnraabcu" path="res://scripts/canvas_layer.gd" id="1_frscm"]
+[ext_resource type="Texture2D" uid="uid://i8ehypka2qtg" path="res://assets/fourSeasonsPlatformer_ [tileset, version 2.0]/objects_/coin_.png" id="1_nbmk3"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=936191864]
+script = ExtResource("1_frscm")
+
+[node name="Control" type="Control" parent="." unique_id=140141608]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Node2D" type="Node2D" parent="Control" unique_id=900725162]
+position = Vector2(61, 1)
+
+[node name="Coin" type="Sprite2D" parent="Control/Node2D" unique_id=416899469]
+position = Vector2(-21.000004, 53)
+scale = Vector2(5.2500005, 5.2500005)
+texture = ExtResource("1_nbmk3")
+hframes = 12
+
+[node name="Label" type="Label" parent="Control" unique_id=1365922737]
+layout_mode = 0
+offset_left = 71.0
+offset_right = 157.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_font_sizes/font_size = 75
+text = "00"
